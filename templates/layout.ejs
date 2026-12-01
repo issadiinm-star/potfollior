@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AfyaTrack healthcare facility management and analytics">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/static/js/dashboard.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/dashboard"><span class="brand-mark">A</span><span>afya<span class="brand-light">track</span><small>CARE, CONNECTED</small></span></a>
+    <div class="facility"><span class="facility-icon">âœš</span><span><b>Garissa County</b><small>County Referral Hospital</small></span></div>
+    <nav aria-label="Main navigation">
+      <p class="nav-caption">WORKSPACE</p>
+      <a class="nav-link <%= current === 'dashboard' ? 'active' : '' %>" href="/dashboard"><span class="nav-icon">â—«</span> Overview</a>
+      <% if (['admin', 'nurse'].includes(currentUser.role)) { %>
+      <a class="nav-link <%= current === 'patients' ? 'active' : '' %>" href="/patients"><span class="nav-icon">â™™</span> Patients</a>
+      <a class="nav-link <%= current === 'appointments' ? 'active' : '' %>" href="/appointments"><span class="nav-icon">â–¦</span> Appointments</a>
+      <a class="nav-link <%= current === 'maternal-child' ? 'active' : '' %>" href="/maternal-child"><span class="nav-icon">â™¡</span> Maternal & child</a>
+      <% } %>
+      <a class="nav-link <%= current === 'surveillance' ? 'active' : '' %>" href="/surveillance"><span class="nav-icon">âŒ</span> Disease surveillance</a>
+      <a class="nav-link <%= current === 'inventory' ? 'active' : '' %>" href="/inventory"><span class="nav-icon">â–¤</span> Medicine inventory</a>
+      <p class="nav-caption nav-caption-spaced">INSIGHTS</p>
+      <a class="nav-link <%= current === 'analytics' ? 'active' : '' %>" href="/analytics"><span class="nav-icon">â–¥</span> Reports & analytics</a>
+      <% if (currentUser.role === 'admin') { %><a class="nav-link <%= current === 'users' ? 'active' : '' %>" href="/users"><span class="nav-icon">âš™</span> User accounts</a><% } %>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">?</span><b>Learning project</b><p>Use fictional records only.</p><span class="readme-hint">Setup steps are in README.md.</span></div></div>
+    <div class="user-profile"><div class="avatar"><%= currentUser.username.slice(0, 2).toUpperCase() %></div><span><b><%= currentUser.username %></b><small><%= currentUser.role %></small></span><form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="logout-button" type="submit">Sign out</button></form></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><button class="mobile-menu" id="menuButton" aria-label="Open navigation">â˜°</button><div class="breadcrumb">AfyaTrack <span>/</span> <b><%= title.split(' Â· ')[0] %></b></div><div class="top-actions"><span class="secure-label"><i></i> Signed in as <%= currentUser.role %></span><div class="avatar avatar-small"><%= currentUser.username.slice(0, 2).toUpperCase() %></div></div></header>
+    <div class="page-wrap">
+      <% if (flash) { %><div class="flash flash-<%= flash.type %>" role="status"><%= flash.message %></div><% } %>
+      <%- body %>
+      <footer>AfyaTrack <span>Â·</span> Supporting better care, every day <span class="footer-right">Fictional demo data Â· Not for clinical use</span></footer>
+    </div>
+  </main>
+</body>
+</html>
+
+
